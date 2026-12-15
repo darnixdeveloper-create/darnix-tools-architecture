@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.darnixdeveloper.tools",
+        "sha256_cert_fingerprints": ["11:5D:46:CF:46:3E:46:F3:58:8B:FC:2C:F8:65:A2:56:53:12:63:B8:2E:D2:DC:77:33:10:B1:EB:AB:2D:35:F5"]
+      }
+    }]
