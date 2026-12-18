@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DARNIX Tools — Smart Tools. Simple Solutions.</title>
+  <meta name="description" content="Free online calculators for Tanzania and global users. GPA, CGPA, Grade, Percentage, PAYE tax, NSSF, Net Salary, Loan, Vikoba, Savings, Budget, VAT, BMI, Age, Date, Unit, Discount, Simple, Currency, and Time calculators in English and Kiswahili.">
+  <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://darnix-tools-architecture.vercel.app/">
+<meta property="og:title" content="DARNIX Tools - Smart Tools. Simple Solutions.">
+<meta property="og:description" content="Discover useful free online tools with DARNIX Tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darnix-tools-architecture.vercel.app/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DARNIX Tools">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3918565229702571"
+     crossorigin="anonymous"></script>
+  <!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4JW0C76JLG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4JW0C76JLG');
+</script>
+  <style>
+    :root {
+      --navy: #14243A;
+      --navy-soft: #1E3554;
+      --teal: #0D9488;
+      --teal-hover: #0F766E;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-soft: #E2E8F0;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0B1320;
+      --bg-card: #14243A;
+      --bg-subtle: #1B2F4B;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --border-soft: #283F61;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-navy-bg { background-color: var(--navy); }
+    .brand-teal-bg { background-color: var(--teal); }
+    .brand-teal-bg:hover { background-color: var(--teal-hover); }
+    .brand-teal-text { color: var(--teal); }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(20, 36, 58, 0.05);
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .surface-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+
+    /* Hero Ambient Navy & Teal Backdrop + High-Contrast Dark Overlay */
+    .hero-video-wrapper {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--navy);
+    }
+
+    .hero-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-dark-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 36, 58, 0.86) 0%,
+        rgba(20, 36, 58, 0.82) 55%,
+        rgba(20, 36, 58, 0.78) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-foreground {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+  
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="brand-navy-bg text-white sticky top-0 z-50 border-b border-white/10 no-print">
+    <div class="max-w-6xl mx-auto px-4 min-h-[68px] flex items-center justify-between gap-3">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left font-extrabold text-lg sm:text-xl tracking-tight rounded-lg p-1 focus:outline-none">
+        <span class="w-9 h-9 rounded-lg brand-teal-bg text-white flex items-center justify-center font-extrabold text-base">DX</span>
+        <span>DARNIX <span class="text-teal-300 font-semibold">Tools</span></span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+        <button type="button" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white" data-i18n="nav_home">Home</button>
+        <button type="button" data-nav="education" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white" data-i18n="nav_education">Education</button>
+        <button type="button" data-nav="finance" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white" data-i18n="nav_finance">Finance</button>
+        <button type="button" data-nav="daily" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white" data-i18n="nav_daily">Daily Tools</button>
+        <button type="button" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white" data-i18n="nav_about">About</button>
+      </nav>
+
+      <!-- Controls: Language, Dark/Light Mode, Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="langSwitchBtn" class="h-10 px-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+          <span id="langBadge">SW 🇹🇿</span>
+        </button>
+        <button type="button" id="themeSwitchBtn" class="h-10 w-10 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-base" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="md:hidden h-10 w-10 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-lg" aria-expanded="false" aria-label="Toggle Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-white/10 px-4 py-3 space-y-1 brand-navy-bg">
+      <button type="button" data-nav="home" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10" data-i18n="nav_home">Home</button>
+      <button type="button" data-nav="education" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10" data-i18n="nav_education">Education</button>
+      <button type="button" data-nav="finance" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10" data-i18n="nav_finance">Finance</button>
+      <button type="button" data-nav="daily" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10" data-i18n="nav_daily">Daily Tools</button>
+      <button type="button" data-nav="about" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10" data-i18n="nav_about">About</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="hero-video-wrapper text-white py-10 sm:py-14 border-b-4 border-[#0D9488] no-print">
+      <canvas id="heroAmbientCanvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+      <div class="hero-dark-overlay" aria-hidden="true"></div>
+
+      <div class="hero-foreground max-w-4xl mx-auto px-4 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#0D9488]/25 text-teal-200 border border-teal-300/30 mb-4" data-i18n="hero_badge">
+          Smart Tools. Simple Solutions. • Instant Browser Calculations
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3" data-i18n="hero_title">
+          Free Online Tools That Make Life Easier
+        </h1>
+
+        <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto mb-6" data-i18n="hero_subtitle">
+          Fanya hesabu, panga fedha na pata majibu sahihi kwa sekunde chache. Bila kujisajili.
+        </p>
+
+        <!-- Search Input + Dropdown -->
+        <div class="relative max-w-xl mx-auto mb-4 text-left">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
+          <input
+            type="search"
+            id="toolSearchInput"
+            placeholder="Search all 20 tools (GPA, CGPA, PAYE, Net Salary, Loan, Vikoba, VAT, BMI, Age, Currency)..."
+            data-i18n-placeholder="search_placeholder"
+            autocomplete="off"
+            class="w-full h-12 sm:h-13 pl-10 pr-4 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base shadow-lg border-2 border-transparent focus:border-[#0D9488] focus:outline-none"
+          >
+          <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 surface-card shadow-xl z-40 max-h-72 overflow-y-auto divide-y divide-[var(--border-soft)]"></div>
+        </div>
+
+        <!-- Quick Chips -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+          <button type="button" data-open-calc="gpa" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">GPA</button>
+          <button type="button" data-open-calc="cgpa" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">CGPA</button>
+          <button type="button" data-open-calc="paye" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">PAYE (TRA)</button>
+          <button type="button" data-open-calc="net-salary" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">Net Salary</button>
+          <button type="button" data-open-calc="loan" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">Loan</button>
+          <button type="button" data-open-calc="vikoba" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">Vikoba</button>
+          <button type="button" data-open-calc="vat" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-[#0D9488] text-white border border-white/15 transition">VAT (18%)</button>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button type="button" id="ctaPopularBtn" class="brand-teal-bg text-white font-semibold px-5 py-3 rounded-xl text-sm shadow transition">
+            <span data-i18n="cta_popular">Popular Tools</span>
+          </button>
+          <button type="button" id="ctaOpenCalcBtn" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-5 py-3 rounded-xl text-sm transition">
+            <span data-i18n="cta_try_paye">Try PAYE & Salary Now</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Workspace Container -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+
+      <!-- Active Calculator Switcher Bar -->
+      <section class="surface-card p-4 mb-8 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider brand-teal-text" data-i18n="active_workspace_label">Interactive Calculator Workspace</span>
+            <h2 id="activeCalcHeading" class="text-lg sm:text-xl font-bold mt-0.5">PAYE Tax Calculator (TRA Mainland)</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="backToDashboardBtn" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold subtle-box hover:border-[#0D9488] transition">
+              <span data-i18n="btn_dashboard_view">All 20 Tools Directory</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="calcTabBar">
+          <button type="button" data-calc-tab="gpa" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">GPA</button>
+          <button type="button" data-calc-tab="cgpa" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">CGPA</button>
+          <button type="button" data-calc-tab="grade" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Grade</button>
+          <button type="button" data-calc-tab="percentage" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Percentage</button>
+          <button type="button" data-calc-tab="paye" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">PAYE</button>
+          <button type="button" data-calc-tab="nssf" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">NSSF</button>
+          <button type="button" data-calc-tab="net-salary" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Net Salary</button>
+          <button type="button" data-calc-tab="loan" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Loan</button>
+          <button type="button" data-calc-tab="vikoba" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Vikoba</button>
+          <button type="button" data-calc-tab="savings" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Savings</button>
+          <button type="button" data-calc-tab="budget" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Budget</button>
+          <button type="button" data-calc-tab="vat" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">VAT</button>
+          <button type="button" data-calc-tab="bmi" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">BMI</button>
+          <button type="button" data-calc-tab="age" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Age</button>
+          <button type="button" data-calc-tab="date" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Date</button>
+          <button type="button" data-calc-tab="unit" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Unit</button>
+          <button type="button" data-calc-tab="discount" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Discount</button>
+          <button type="button" data-calc-tab="simple" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Simple</button>
+          <button type="button" data-calc-tab="currency" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Currency</button>
+          <button type="button" data-calc-tab="time" class="calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)]">Time</button>
+        </div>
+      </section>
+
+      <!-- Live Interactive Calculator Mount -->
+      <section id="calculatorStage" class="mb-12"></section>
+
+      <!-- Full Tools Directory & Category Filter -->
+      <section id="toolsDirectorySection" class="mb-12 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="dir_title">All 20 DARNIX Tools</h2>
+            <p class="text-sm muted-text mt-1" data-i18n="dir_desc">Click any calculator card to open its dedicated calculator directly in the workspace above.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="categoryFilterBar">
+            <button type="button" data-filter="all" class="cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold brand-teal-bg text-white" data-i18n="filter_all">All (20)</button>
+            <button type="button" data-filter="education" class="cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold subtle-box" data-i18n="nav_education">Education</button>
+            <button type="button" data-filter="finance" class="cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold subtle-box" data-i18n="nav_finance">Finance</button>
+            <button type="button" data-filter="daily" class="cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold subtle-box" data-i18n="nav_daily">Daily Tools</button>
+          </div>
+        </div>
+
+        <!-- Recently Used Strip -->
+        <div id="recentToolsBox" class="hidden mb-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider muted-text mb-3" data-i18n="recent_tools_label">Recently Used Tools</h3>
+          <div id="recentToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- All Tools Grid -->
+        <div id="allToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- Information & Policy Pages Switcher (About, Contact, Privacy, Terms, Disclaimer, Advertising) -->
+      <section id="infoPagesSection" class="surface-card p-6 mb-8 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[var(--border-soft)]">
+          <h2 class="text-xl font-bold" data-i18n="info_section_title">About, Contact & Legal Information</h2>
+          <div class="flex flex-wrap gap-1.5" id="infoPageTabs">
+            <button type="button" data-info-page="about" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold brand-teal-bg text-white" data-i18n="page_about">About Us</button>
+            <button type="button" data-info-page="contact" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box" data-i18n="page_contact">Contact Us</button>
+            <button type="button" data-info-page="privacy" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box" data-i18n="page_privacy">Privacy Policy</button>
+            <button type="button" data-info-page="terms" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box" data-i18n="page_terms">Terms & Conditions</button>
+            <button type="button" data-info-page="disclaimer" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box" data-i18n="page_disclaimer">Disclaimer</button>
+            <button type="button" data-info-page="advertising" class="info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box" data-i18n="page_advertising">Advertising Info</button>
+          </div>
+        </div>
+        <div id="infoPageBody" class="text-sm leading-relaxed space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="brand-navy-bg text-slate-300 py-8 border-t border-white/10 no-print">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+      <div>
+        <div class="font-bold text-white text-base">DARNIX Tools</div>
+        <div class="text-slate-400 text-xs mt-0.5" data-i18n="footer_note">Smart Tools. Simple Solutions. • Fast, private browser calculators.</div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs">
+        <button type="button" data-open-info="about" class="hover:text-teal-300 underline" data-i18n="page_about">About Us</button>
+        <button type="button" data-open-info="contact" class="hover:text-teal-300 underline" data-i18n="page_contact">Contact Us</button>
+        <button type="button" data-open-info="privacy" class="hover:text-teal-300 underline" data-i18n="page_privacy">Privacy Policy</button>
+        <button type="button" data-open-info="terms" class="hover:text-teal-300 underline" data-i18n="page_terms">Terms & Conditions</button>
+        <button type="button" data-open-info="disclaimer" class="hover:text-teal-300 underline" data-i18n="page_disclaimer">Disclaimer</button>
+        <button type="button" data-open-info="advertising" class="hover:text-teal-300 underline" data-i18n="page_advertising">Advertising Info</button>
+      </div>
+      <div class="text-xs text-slate-400">
+        © <span id="footerYear"></span> DARNIX Tools. <span data-i18n="footer_rights">All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * DARNIX Tools Complete Application
+     * Central config, bilingual support (EN/SW), Light/Dark mode, localStorage persistence,
+     * strict validation (no silent zero on blank fields), all 20 calculators, and 6 info/legal views.
+     */
+    const CONFIG = {
+      langKey: "darnix_lang_v2",
+      themeKey: "darnix_theme_v2",
+      recentKey: "darnix_recent_v2",
+      contactEndpoint: null, // Configure real form endpoint when ready; never claim active backend submission before setup
+      paye: {
+        source: "Tanzania Revenue Authority (TRA) Mainland Monthly PAYE Brackets",
+        effectiveNote: "Effective statutory brackets applied to monthly taxable income (Gross − Employee NSSF/PSSSF).",
+        brackets: [
+          { min: 0, max: 270000, rate: 0.00, baseTax: 0, label: "0 – 270,000 (0%)" },
+          { min: 270000, max: 520000, rate: 0.08, baseTax: 0, label: "270,001 – 520,000 (8%)" },
+          { min: 520000, max: 760000, rate: 0.20, baseTax: 20000, label: "520,001 – 760,000 (20%)" },
+          { min: 760000, max: 1000000, rate: 0.25, baseTax: 68000, label: "760,001 – 1,000,000 (25%)" },
+          { min: 1000000, max: Infinity, rate: 0.30, baseTax: 128000, label: "Above 1,000,000 (30%)" }
+        ]
+      },
+      nssfArrangements: {
+        standard_10_10: {
+          emp: 10,
+          empr: 10,
+          en: "Standard 10% Employee / 10% Employer (20% combined NSSF statutory arrangement).",
+          sw: "Mpangilio wa kawaida wa 10% Mfanyakazi / 10% Mwajiri (jumla ya 20% NSSF)."
+        },
+        psssf_5_15: {
+          emp: 5,
+          empr: 15,
+          en: "5% Employee / 15% Employer split (20% combined; verify scheme & employment terms).",
+          sw: "Mgawanyo wa 5% Mfanyakazi / 15% Mwajiri (jumla ya 20%; hakiki masharti ya ajira)."
+        },
+        custom: {
+          emp: 10,
+          empr: 10,
+          en: "Configurable custom split — enter exact employee and employer percentages from your contract.",
+          sw: "Kiwango maalum — weka asilimia kamili za mfanyakazi na mwajiri kulingana na mkataba wako."
+        }
+      },
+      gpaScales: {
+        tcu_5: {
+  max: 5.0,
+  notice: {
+    en: "IRDP Bachelor Degree (NTA Level 7–8) grading system.",
+    sw: "Mfumo wa IRDP Degree (NTA Level 7–8)."
+  },
+  grades: [
+    { code: "A", min: 70, a: 0.02, b: 3 },
+    { code: "B+", min: 60, a: 0.0889, b: -1.834 },
+    { code: "B", min: 50, a: 0.0778, b: -1.19 },
+    { code: "C", min: 40, a: 0.0667, b: -0.668 },
+    { code: "F", min: 0, a: 0.0487, b: 0 }
+  ]
+},
+
+nactvet_unverified: {
+  max: 4.0,
+  inputMode: "grade",
+  notice: {
+    en: "Enter the letter grade exactly as shown on your IRDP student portal. This mode uses A=4, B=3, C=2, D=1 and F=0 to match the 4.0 grade-point calculation shown in the portal example. Confirm the current scale with IRDP; this mode does not convert marks into grades.",
+    sw: "Ingiza Grade kama ilivyoonyeshwa kwenye portal ya IRDP. Mfumo huu unatumia A=4, B=3, C=2, D=1 na F=0 ili kuendana na hesabu ya 4.0 inayoonekana kwenye mfano wa portal. Hakiki kiwango cha sasa IRDP; mfumo huu haugeuzi marks kuwa Grade."
+  },
+  grades: [
+    { code: "A", pts: 4.0 },
+    { code: "B", pts: 3.0 },
+    { code: "C", pts: 2.0 },
+    { code: "D", pts: 1.0 },
+    { code: "F", pts: 0.0 }
+  ]
+},
+        intl_4: {
+          max: 4.0,
+          notice: {
+            en: "International 4.0 Scale — Confirm institutional conversion rules where applicable.",
+            sw: "Kipimo cha Kimataifa cha 4.0 — Hakiki kanuni za ubadilishaji za chuo chako inapohitajika."
+          },
+          grades: [
+            { code: "A", min: 80, pts: 4.0 },
+            { code: "B", min: 70, pts: 3.0 },
+            { code: "C", min: 60, pts: 2.0 },
+            { code: "D", min: 50, pts: 1.0 },
+            { code: "F", min: 0, pts: 0.0 }
+          ]
+        }
+      },
+      tools: [
+        { id: "gpa", cat: "education", en: "GPA Calculator", sw: "Kikokotoo cha GPA", descEn: "Calculate semester GPA with courses, credits, marks, and configurable scales.", descSw: "Kokotoa GPA ya muhula kwa kozi, credits, alama na mizani mbalimbali." },
+        { id: "cgpa", cat: "education", en: "CGPA Calculator", sw: "Kikokotoo cha CGPA", descEn: "Combine multiple semesters' GPAs and credit units into cumulative CGPA.", descSw: "Unganisha GPA na credits za mihula mingi kupata CGPA ya jumla." },
+        { id: "grade", cat: "education", en: "Grade Calculator", sw: "Kikokotoo cha Madaraja", descEn: "Convert exam marks into letter grades, points, and remarks.", descSw: "Badilisha alama za mtihani kuwa herufi za madaraja na pointi." },
+        { id: "percentage", cat: "education", en: "Percentage Calculator", sw: "Kikokotoo cha Asilimia", descEn: "Calculate percentage of a number, increase, decrease, and score ratio.", descSw: "Hesabu asilimia ya namba, ongezeko, punguzo na asilimia ya alama." },
+
+        { id: "paye", cat: "finance", en: "PAYE Tax Calculator (TRA)", sw: "Kikokotoo cha Kodi ya PAYE (TRA)", descEn: "Calculate monthly and annual Tanzania PAYE income tax with bracket details.", descSw: "Kokotoa kodi ya PAYE ya mwezi na mwaka kwa viwango vya TRA." },
+        { id: "nssf", cat: "finance", en: "NSSF / PSSSF Calculator", sw: "Kikokotoo cha NSSF / PSSSF", descEn: "Calculate employee, employer, and total social security contributions.", descSw: "Kokotoa mchango wa mfanyakazi, mwajiri na jumla ya hifadhi ya jamii." },
+        { id: "net-salary", cat: "finance", en: "Net Salary Calculator", sw: "Kikokotoo cha Mshahara Halisi", descEn: "Compute monthly and annual take-home pay after PAYE, NSSF, and deductions.", descSw: "Kokotoa mshahara halisi wa mwezi na mwaka baada ya PAYE, NSSF na makato." },
+        { id: "loan", cat: "finance", en: "Loan Calculator", sw: "Kikokotoo cha Mkopo", descEn: "Compare Flat vs Reducing Balance interest with monthly repayment schedule.", descSw: "Linganisha riba ya Flat na Reducing Balance pamoja na ratiba ya malipo." },
+        { id: "vikoba", cat: "finance", en: "Vikoba Calculator", sw: "Kikokotoo cha Vikoba", descEn: "Model group member contributions, savings pool, and loan repayments.", descSw: "Panga michango ya wanachama, mfuko wa kikundi na marejesho ya mikopo." },
+        { id: "savings", cat: "finance", en: "Savings Calculator", sw: "Kikokotoo cha Akiba", descEn: "Project savings with initial deposit, monthly savings, duration, and interest.", descSw: "Kadiria akiba kwa kianzio, akiba ya mwezi, muda na riba ya hiari." },
+        { id: "budget", cat: "finance", en: "Budget Calculator", sw: "Kikokotoo cha Bajeti", descEn: "Plan income across rent, food, transport, airtime, education, and savings.", descSw: "Panga kipato kwa kodi, chakula, usafiri, vocha, elimu na akiba." },
+        { id: "vat", cat: "finance", en: "VAT Calculator", sw: "Kikokotoo cha VAT", descEn: "Add or extract VAT using Tanzania 18% or other configured rates.", descSw: "Ongeza au toa VAT kwa kutumia kiwango cha 18% au viwango vingine." },
+
+        { id: "bmi", cat: "daily", en: "BMI Calculator", sw: "Kikokotoo cha BMI", descEn: "Calculate Body Mass Index from weight and height with category guide.", descSw: "Pima uwiano wa uzito na urefu (BMI) na kundi la kiafya." },
+        { id: "age", cat: "daily", en: "Age Calculator", sw: "Kikokotoo cha Umri", descEn: "Calculate exact age in years, months, and days plus next birthday.", descSw: "Kokotoa umri kamili kwa miaka, miezi na siku pamoja na birthday ijayo." },
+        { id: "date", cat: "daily", en: "Date Calculator", sw: "Kikokotoo cha Tarehe", descEn: "Calculate days between two dates or add/subtract days from a date.", descSw: "Hesabu siku kati ya tarehe mbili au ongeza/punguza siku kwenye tarehe." },
+        { id: "unit", cat: "daily", en: "Unit Converter", sw: "Kibadilisha Vipimo", descEn: "Convert length (km/m/cm/mi) and weight (kg/g/lb) accurately.", descSw: "Badilisha vipimo vya urefu (km/m/cm/mi) na uzito (kg/g/lb) kwa usahihi." },
+        { id: "discount", cat: "daily", en: "Discount Calculator", sw: "Kikokotoo cha Punguzo", descEn: "Calculate discounted price and total amount saved.", descSw: "Kokotoa bei baada ya punguzo na kiasi ulichookoa." },
+        { id: "simple", cat: "daily", en: "Simple Calculator", sw: "Kikokotoo cha Kawaida", descEn: "Perform quick addition, subtraction, multiplication, and division.", descSw: "Fanya hesabu za kujumlisha, kutoa, kuzidisha na kugawanya haraka." },
+        { id: "currency", cat: "daily", en: "Currency Converter", sw: "Kibadilisha Fedha", descEn: "Convert currencies using a user-supplied or reference rate with source date.", descSw: "Badilisha fedha kwa kutumia kiwango unachoweka au rejea yenye tarehe." },
+        { id: "time", cat: "daily", en: "Time Calculator", sw: "Kikokotoo cha Muda", descEn: "Add or subtract hours, minutes, and seconds cleanly.", descSw: "Jumlisha au toa saa, dakika na sekunde kwa urahisi." }
+      ]
+    };
+
+    const I18N = {
+      en: {
+        nav_home: "Home",
+        nav_education: "Education",
+        nav_finance: "Finance",
+        nav_daily: "Daily Tools",
+        nav_about: "About",
+        hero_badge: "Smart Tools. Simple Solutions. • Instant Browser Calculations",
+        hero_title: "Free Online Tools That Make Life Easier",
+        hero_subtitle: "Fanya hesabu, panga fedha na pata majibu sahihi kwa sekunde chache. Bila kujisajili.",
+        search_placeholder: "Search all 20 tools (GPA, CGPA, PAYE, Net Salary, Loan, Vikoba, VAT, BMI, Age, Currency)...",
+        cta_popular: "Popular Tools",
+        cta_try_paye: "Try PAYE & Salary Now",
+        active_workspace_label: "Interactive Calculator Workspace",
+        btn_dashboard_view: "All 20 Tools Directory",
+        dir_title: "All 20 DARNIX Tools",
+        dir_desc: "Click any calculator card to open its dedicated calculator directly in the workspace above.",
+        filter_all: "All (20)",
+        recent_tools_label: "Recently Used Tools",
+        info_section_title: "About, Contact & Legal Information",
+        page_about: "About Us",
+        page_contact: "Contact Us",
+        page_privacy: "Privacy Policy",
+        page_terms: "Terms & Conditions",
+        page_disclaimer: "Disclaimer",
+        page_advertising: "Advertising Info",
+        footer_note: "Smart Tools. Simple Solutions. • Fast, private browser calculators.",
+        footer_rights: "All rights reserved.",
+        btn_reset: "Reset",
+        btn_copy: "Copy Result",
+        btn_whatsapp: "Share WhatsApp",
+        btn_pdf: "Print / PDF",
+        copied: "Copied!",
+        err_required_num: "Please enter valid numbers in all required fields (blank fields are not treated as zero).",
+        err_non_negative: "Please enter a valid number greater than or equal to 0.",
+        err_positive: "Please enter a valid number greater than 0."
+      },
+      sw: {
+        nav_home: "Nyumbani",
+        nav_education: "Elimu",
+        nav_finance: "Fedha",
+        nav_daily: "Zana za Kila Siku",
+        nav_about: "Kuhusu Sisi",
+        hero_badge: "Zana Janja. Suluhisho Rahisi. • Hesabu Papo Hapo Kwenye Kivinjari",
+        hero_title: "Zana za Kidijitali Zinazorahisisha Maisha Yako",
+        hero_subtitle: "Fanya hesabu, panga fedha na pata majibu sahihi kwa sekunde chache. Bila kujisajili.",
+        search_placeholder: "Tafuta zana zote 20 (GPA, CGPA, PAYE, Mshahara, Mkopo, Vikoba, VAT, BMI, Umri, Fedha)...",
+        cta_popular: "Zana Maarufu",
+        cta_try_paye: "Jaribu PAYE na Mshahara Sasa",
+        active_workspace_label: "Eneo la Kikokotoo Shirikishi",
+        btn_dashboard_view: "Orodha Yote ya Zana 20",
+        dir_title: "Zana Zote 20 za DARNIX",
+        dir_desc: "Bonyeza kadi yoyote kufungua kikokotoo husika moja kwa moja kwenye eneo la juu.",
+        filter_all: "Zote (20)",
+        recent_tools_label: "Zana Ulizotumia Hivi Karibuni",
+        info_section_title: "Kuhusu, Mawasiliano na Taarifa za Kisheria",
+        page_about: "Kuhusu Sisi",
+        page_contact: "Wasiliana Nasi",
+        page_privacy: "Sera ya Faragha",
+        page_terms: "Vigezo na Masharti",
+        page_disclaimer: "Kanusho",
+        page_advertising: "Taarifa za Matangazo",
+        footer_note: "Zana Janja. Suluhisho Rahisi. • Vikokotoo vya haraka na vya siri kwenye kivinjari.",
+        footer_rights: "Haki zote zimehifadhiwa.",
+        btn_reset: "Futa / Anza Upya",
+        btn_copy: "Nakili Majibu",
+        btn_whatsapp: "Tuma WhatsApp",
+        btn_pdf: "Chapisha / PDF",
+        copied: "Imenakiliwa!",
+        err_required_num: "Tafadhali weka namba sahihi kwenye sehemu zote zinazohitajika (sehemu tupu hazihesabiwi kama sifuri).",
+        err_non_negative: "Tafadhali weka namba sahihi isiyo chini ya 0.",
+        err_positive: "Tafadhali weka namba sahihi iliyo zaidi ya 0."
+      }
+    };
+
+    const state = {
+      lang: "en",
+      theme: "light",
+      activeCalc: "paye",
+      activeInfoPage: "about",
+      categoryFilter: "all"
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function fmtMoney(val, currency = "TZS") {
+      if (!Number.isFinite(val)) return `${currency} 0`;
+      return `${currency} ${Math.round(val).toLocaleString("en-US")}`;
+    }
+
+    function fmtNum(val, dec = 2) {
+      if (!Number.isFinite(val)) return "0";
+      return Number(val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    // Strict number parser: blank strings are NEVER silently converted to 0
+    function readStrictNumber(inputEl, opts = {}) {
+      if (!inputEl) return null;
+      const raw = String(inputEl.value).trim();
+      if (raw === "") return null;
+      const num = Number(raw);
+      if (!Number.isFinite(num)) return null;
+      if (opts.gtZero && num <= 0) return null;
+      if (opts.nonNegative && num < 0) return null;
+      if (typeof opts.min === "number" && num < opts.min) return null;
+      if (typeof opts.max === "number" && num > opts.max) return null;
+      return num;
+    }
+
+    function initPersistence() {
+      const savedLang = localStorage.getItem(CONFIG.langKey);
+      if (savedLang === "en" || savedLang === "sw") state.lang = savedLang;
+
+      const savedTheme = localStorage.getItem(CONFIG.themeKey);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        state.theme = savedTheme;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        state.theme = "dark";
+      }
+      applyTheme();
+      applyTranslations();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("langBadge").textContent = state.lang === "en" ? "SW 🇹🇿" : "EN 🇬🇧";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+      renderDirectory();
+      renderRecentTools();
+      renderCalculator(state.activeCalc);
+      renderInfoPage(state.activeInfoPage);
+    }
+
+    function recordRecent(id) {
+      try {
+        const list = JSON.parse(localStorage.getItem(CONFIG.recentKey) || "[]");
+        const next = [id, ...list.filter(x => x !== id)].slice(0, 4);
+        localStorage.setItem(CONFIG.recentKey, JSON.stringify(next));
+        renderRecentTools();
+      } catch (_) {}
+    }
+
+    function renderRecentTools() {
+      const box = document.getElementById("recentToolsBox");
+      const grid = document.getElementById("recentToolsGrid");
+      let ids = [];
+      try { ids = JSON.parse(localStorage.getItem(CONFIG.recentKey) || "[]"); } catch (_) {}
+      const items = ids.map(id => CONFIG.tools.find(tool => tool.id === id)).filter(Boolean);
+      if (!items.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      grid.innerHTML = items.map(tool => `
+        <button type="button" data-open-calc="${tool.id}" class="surface-card p-3.5 text-left hover:border-[#0D9488] transition">
+          <div class="text-xs font-bold uppercase brand-teal-text">${tool.cat}</div>
+          <div class="font-bold text-sm mt-0.5">${state.lang === "sw" ? tool.sw : tool.en}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderDirectory() {
+      const grid = document.getElementById("allToolsGrid");
+      const filtered = CONFIG.tools.filter(tool => state.categoryFilter === "all" || tool.cat === state.categoryFilter);
+      grid.innerHTML = filtered.map(tool => {
+        const title = state.lang === "sw" ? tool.sw : tool.en;
+        const desc = state.lang === "sw" ? tool.descSw : tool.descEn;
+        return `
+          <div class="surface-card p-4 flex flex-col justify-between hover:border-[#0D9488] transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded subtle-box brand-teal-text">${tool.cat}</span>
+                <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${state.lang === "sw" ? "Tayari" : "Ready"}</span>
+              </div>
+              <h3 class="font-bold text-base mb-1">${title}</h3>
+              <p class="text-xs muted-text leading-relaxed mb-4">${desc}</p>
+            </div>
+            <button type="button" data-open-calc="${tool.id}" class="w-full py-2.5 px-3 rounded-lg text-xs font-bold brand-teal-bg text-white transition">
+              ${state.lang === "sw" ? "Fungua Kikokotoo →" : "Open Calculator →"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildActionBar(summaryGetter) {
+      return `
+        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[var(--border-soft)] no-print">
+          <button type="button" id="copyResultBtn" class="px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold subtle-box hover:border-[#0D9488] transition">${t("btn_copy")}</button>
+          <button type="button" id="waShareBtn" class="px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">${t("btn_whatsapp")}</button>
+          <button type="button" id="pdfPrintBtn" class="px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold subtle-box hover:border-[#0D9488] transition">${t("btn_pdf")}</button>
+        </div>
+      `;
+    }
+
+    function bindActionBar(summaryGetter) {
+      const copyBtn = document.getElementById("copyResultBtn");
+      const waBtn = document.getElementById("waShareBtn");
+      const pdfBtn = document.getElementById("pdfPrintBtn");
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const text = summaryGetter();
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = t("copied");
+          setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+        });
+      }
+
+      if (waBtn) {
+        waBtn.addEventListener("click", () => {
+          const msg = `${summaryGetter()}\n— DARNIX Tools`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      if (pdfBtn) {
+        pdfBtn.addEventListener("click", () => window.print());
+      }
+    }
+
+    function renderCalculator(calcId) {
+      state.activeCalc = calcId;
+      recordRecent(calcId);
+
+      document.querySelectorAll(".calc-tab").forEach(btn => {
+        const active = btn.getAttribute("data-calc-tab") === calcId;
+        btn.className = active
+          ? "calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold brand-teal-bg text-white"
+          : "calc-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-soft)] subtle-box";
+      });
+
+      const stage = document.getElementById("calculatorStage");
+      const heading = document.getElementById("activeCalcHeading");
+      const toolObj = CONFIG.tools.find(x => x.id === calcId) || CONFIG.tools.find(x => x.id === "paye");
+      heading.textContent = state.lang === "sw" ? toolObj.sw : toolObj.en;
+
+      const renderers = {
+        gpa: renderGpaCalc,
+        cgpa: renderCgpaCalc,
+        grade: renderGradeCalc,
+        percentage: renderPercentageCalc,
+        paye: renderPayeCalc,
+        nssf: renderNssfCalc,
+        "net-salary": renderNetSalaryCalc,
+        loan: renderLoanCalc,
+        vikoba: renderVikobaCalc,
+        savings: renderSavingsCalc,
+        budget: renderBudgetCalc,
+        vat: renderVatCalc,
+        bmi: renderBmiCalc,
+        age: renderAgeCalc,
+        date: renderDateCalc,
+        unit: renderUnitCalc,
+        discount: renderDiscountCalc,
+        simple: renderSimpleCalc,
+        currency: renderCurrencyCalc,
+        time: renderTimeCalc
+      };
+
+      (renderers[calcId] || renderPayeCalc)(stage);
+    }
+
+    // 1. GPA Calculator
+    function renderGpaCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 surface-card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-bold text-base">${state.lang === "sw" ? "Kozi, Credits na Alama" : "Courses, Credits & Marks"}</h3>
+              <select id="gpaScaleSelect" class="input-field max-w-xs text-xs font-semibold">
+                <option value="tcu_5">IRDP Degree (NTA Level 7–8)</option>
+                <option value="nactvet_unverified">IRDP College (NTA Level 4–6)</option>
+                <option value="intl_4">International 4.0 Scale</option>
+              </select>
+            </div>
+            <div id="gpaScaleNotice" class="subtle-box p-3 text-xs muted-text mb-4"></div>
+            <div id="gpaCoursesList" class="space-y-2.5 mb-3"></div>
+            <div id="gpaError" class="text-xs text-red-600 font-semibold mb-2"></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="addCourseBtn" class="brand-teal-bg text-white font-semibold px-4 py-2 rounded-lg text-xs sm:text-sm">+ ${state.lang === "sw" ? "Ongeza Kozi" : "Add Course"}</button>
+              <button type="button" id="resetGpaBtn" class="subtle-box font-semibold px-4 py-2 rounded-lg text-xs sm:text-sm">${t("btn_reset")}</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "GPA ya Muhula" : "Semester GPA"}</div>
+              <div id="gpaValueOut" class="text-3xl font-extrabold brand-teal-text mt-1">0.00</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="gpaSummaryBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="gpaActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const initial = [
+        { name: "Course 1", credits: "4", mark: "75", grade: "A" },
+        { name: "Course 2", credits: "3", mark: "64", grade: "B" }
+      ];
+      let courses = JSON.parse(JSON.stringify(initial));
+
+      const getScale = () => {
+        const key = document.getElementById("gpaScaleSelect").value;
+        return { key, scale: CONFIG.gpaScales[key] || CONFIG.gpaScales.tcu_5 };
+      };
+
+      const markToGrade = (mark, scale) => {
+        for (const grade of scale.grades) {
+          if (typeof grade.min === "number" && mark >= grade.min) {
+            const points = typeof grade.a === "number"
+              ? (grade.a * mark + grade.b)
+              : grade.pts;
+            return { ...grade, pts: points };
+          }
+        }
+        return null;
+      };
+
+      const renderRows = () => {
+        const { key, scale } = getScale();
+        const gradeMode = scale.inputMode === "grade";
+        document.getElementById("gpaScaleNotice").textContent = scale.notice[state.lang];
+        const listEl = document.getElementById("gpaCoursesList");
+        listEl.innerHTML = courses.map((course, index) => `
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <input type="text" data-c-idx="${index}" data-c-field="name" value="${course.name}" class="input-field col-span-5 text-xs sm:text-sm" placeholder="${state.lang === "sw" ? "Jina la Kozi" : "Course Name"}">
+            <input type="number" data-c-idx="${index}" data-c-field="credits" value="${course.credits}" min="0.5" max="30" step="0.5" class="input-field col-span-3 text-xs sm:text-sm" placeholder="Credits">
+            ${gradeMode
+              ? `<select data-c-idx="${index}" data-c-field="grade" class="input-field col-span-3 text-xs sm:text-sm" aria-label="${state.lang === "sw" ? "Grade ya kozi" : "Course grade"}">
+                  ${scale.grades.map(grade => `<option value="${grade.code}" ${course.grade === grade.code ? "selected" : ""}>${grade.code}</option>`).join("")}
+                </select>`
+              : `<input type="number" data-c-idx="${index}" data-c-field="mark" value="${course.mark}" min="0" max="100" step="0.5" class="input-field col-span-3 text-xs sm:text-sm" placeholder="Marks">`
+            }
+            <button type="button" data-del-idx="${index}" class="col-span-1 h-10 rounded-lg text-red-600 font-bold hover:bg-red-500/10" aria-label="${state.lang === "sw" ? "Futa kozi" : "Delete course"}">✕</button>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("input, select").forEach(input => {
+          input.addEventListener("input", event => {
+            const index = Number(event.target.getAttribute("data-c-idx"));
+            const field = event.target.getAttribute("data-c-field");
+            courses[index][field] = event.target.value;
+            computeGpa();
+          });
+          input.addEventListener("change", event => {
+            const index = Number(event.target.getAttribute("data-c-idx"));
+            const field = event.target.getAttribute("data-c-field");
+            courses[index][field] = event.target.value;
+            computeGpa();
+          });
+        });
+
+        listEl.querySelectorAll("button[data-del-idx]").forEach(button => {
+          button.addEventListener("click", () => {
+            const index = Number(button.getAttribute("data-del-idx"));
+            if (courses.length > 1) {
+              courses.splice(index, 1);
+              renderRows();
+            }
+          });
+        });
+        computeGpa();
+      };
+
+      const computeGpa = () => {
+        const { scale } = getScale();
+        const gradeMode = scale.inputMode === "grade";
+        const errorEl = document.getElementById("gpaError");
+        let totalCredits = 0;
+        let totalPoints = 0;
+
+        for (const course of courses) {
+          const credits = Number(String(course.credits).trim());
+          if (String(course.credits).trim() === "" || !Number.isFinite(credits) || credits <= 0) {
+            errorEl.textContent = t("err_required_num");
+            return;
+          }
+
+          let selectedGrade;
+          if (gradeMode) {
+            selectedGrade = scale.grades.find(grade => grade.code === course.grade);
+            if (!selectedGrade) {
+              errorEl.textContent = state.lang === "sw" ? "Chagua Grade kwa kila kozi." : "Select a grade for every course.";
+              return;
+            }
+          } else {
+            const mark = Number(String(course.mark).trim());
+            if (String(course.mark).trim() === "" || !Number.isFinite(mark) || mark < 0 || mark > 100) {
+              errorEl.textContent = t("err_required_num");
+              return;
+            }
+            selectedGrade = markToGrade(mark, scale);
+            if (!selectedGrade || !Number.isFinite(selectedGrade.pts)) {
+              errorEl.textContent = state.lang === "sw" ? "Alama haikuweza kubadilishwa kwa mfumo huu." : "The mark could not be converted using this scale.";
+              return;
+            }
+          }
+
+          totalCredits += credits;
+          totalPoints += credits * selectedGrade.pts;
+        }
+
+        if (totalCredits <= 0) {
+          errorEl.textContent = t("err_positive");
+          return;
+        }
+
+        errorEl.textContent = "";
+        const rawGpa = totalPoints / totalCredits;
+        const finalGpa = Math.floor((rawGpa + 1e-10) * 10) / 10;
+        document.getElementById("gpaValueOut").textContent = `${fmtNum(finalGpa, 1)} / ${fmtNum(scale.max, 1)}`;
+        document.getElementById("gpaSummaryBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Credits" : "Total Credits"}</td><td class="py-2 text-right font-semibold">${fmtNum(totalCredits, 1)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Grade Points" : "Total Grade Points"}</td><td class="py-2 text-right font-semibold">${fmtNum(totalPoints, 2)}</td></tr>
+        `;
+      };
+
+      const summary = () => `GPA: ${document.getElementById("gpaValueOut").textContent}`;
+      document.getElementById("gpaActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+
+      document.getElementById("gpaScaleSelect").addEventListener("change", () => {
+        renderRows();
+      });
+      document.getElementById("addCourseBtn").addEventListener("click", () => {
+        courses.push({ name: `Course ${courses.length + 1}`, credits: "3", mark: "65", grade: "B" });
+        renderRows();
+      });
+      document.getElementById("resetGpaBtn").addEventListener("click", () => {
+        courses = JSON.parse(JSON.stringify(initial));
+        renderRows();
+      });
+      renderRows();
+    }
+
+    // 2. CGPA Calculator
+    function renderCgpaCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 surface-card p-6">
+            <h3 class="font-bold text-base mb-3">${state.lang === "sw" ? "GPA na Credits za Kila Muhula" : "Semester GPAs & Credits"}</h3>
+            <div id="cgpaRows" class="space-y-2.5 mb-3"></div>
+            <div id="cgpaError" class="text-xs text-red-600 font-semibold mb-2"></div>
+            <div class="flex gap-2">
+              <button type="button" id="addSemBtn" class="brand-teal-bg text-white font-semibold px-4 py-2 rounded-lg text-xs sm:text-sm">+ ${state.lang === "sw" ? "Ongeza Muhula" : "Add Semester"}</button>
+              <button type="button" id="resetCgpaBtn" class="subtle-box font-semibold px-4 py-2 rounded-lg text-xs sm:text-sm">${t("btn_reset")}</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "CGPA ya Jumla" : "Cumulative CGPA"}</div>
+              <div id="cgpaOut" class="text-3xl font-extrabold brand-teal-text mt-1">0.00</div>
+            </div>
+            <div id="cgpaCreditsOut" class="text-sm font-semibold"></div>
+            <div id="cgpaActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const baseSems = [
+        { sem: "Sem 1", gpa: "3.80", credits: "18" },
+        { sem: "Sem 2", gpa: "4.10", credits: "20" }
+      ];
+      let sems = JSON.parse(JSON.stringify(baseSems));
+
+      const renderSems = () => {
+        const el = document.getElementById("cgpaRows");
+        el.innerHTML = sems.map((s, idx) => `
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <input type="text" data-s-idx="${idx}" data-s-f="sem" value="${s.sem}" class="input-field col-span-5 text-xs sm:text-sm">
+            <input type="number" data-s-idx="${idx}" data-s-f="gpa" value="${s.gpa}" min="0" max="5" step="0.01" class="input-field col-span-3 text-xs sm:text-sm" placeholder="GPA">
+            <input type="number" data-s-idx="${idx}" data-s-f="credits" value="${s.credits}" min="0.5" max="40" step="0.5" class="input-field col-span-3 text-xs sm:text-sm" placeholder="Credits">
+            <button type="button" data-s-del="${idx}" class="col-span-1 h-10 rounded-lg text-red-600 font-bold">✕</button>
+          </div>
+        `).join("");
+
+        el.querySelectorAll("input").forEach(inp => {
+          inp.addEventListener("input", e => {
+            const i = Number(e.target.getAttribute("data-s-idx"));
+            const f = e.target.getAttribute("data-s-f");
+            sems[i][f] = e.target.value;
+            calcCgpa();
+          });
+        });
+        el.querySelectorAll("button[data-s-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-s-del"));
+            if (sems.length > 1) {
+              sems.splice(i, 1);
+              renderSems();
+            }
+          });
+        });
+        calcCgpa();
+      };
+
+      const calcCgpa = () => {
+        const err = document.getElementById("cgpaError");
+        let crSum = 0;
+        let ptsSum = 0;
+        for (const s of sems) {
+          const g = Number(String(s.gpa).trim());
+          const c = Number(String(s.credits).trim());
+          if (String(s.gpa).trim() === "" || String(s.credits).trim() === "" || !Number.isFinite(g) || g < 0 || !Number.isFinite(c) || c <= 0) {
+            err.textContent = t("err_required_num");
+            return;
+          }
+          crSum += c;
+          ptsSum += g * c;
+        }
+        err.textContent = "";
+        const cgpa = ptsSum / crSum;
+        document.getElementById("cgpaOut").textContent = fmtNum(cgpa, 2);
+        document.getElementById("cgpaCreditsOut").textContent = `${state.lang === "sw" ? "Jumla ya Credits:" : "Total Credits:"} ${fmtNum(crSum, 1)}`;
+      };
+
+      const summary = () => `CGPA: ${document.getElementById("cgpaOut").textContent}`;
+      document.getElementById("cgpaActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+
+      document.getElementById("addSemBtn").addEventListener("click", () => {
+        sems.push({ sem: `Sem ${sems.length + 1}`, gpa: "3.50", credits: "18" });
+        renderSems();
+      });
+      document.getElementById("resetCgpaBtn").addEventListener("click", () => {
+        sems = JSON.parse(JSON.stringify(baseSems));
+        renderSems();
+      });
+      renderSems();
+    }
+
+    // 3. Grade Calculator
+    function renderGradeCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Alama ya Mtihani (0–100)" : "Exam Marks (0–100)"}</label>
+              <input type="number" id="gradeMarkInput" class="input-field" value="72" min="0" max="100" step="0.5">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Kipimo cha Madaraja" : "Grading Scale"}</label>
+              <select id="gradeScaleSel" class="input-field">
+                <option value="tcu_5">TCU 5.0 Scale</option>
+                <option value="nactvet_unverified">NACTVET 5.0 (Demo / Verify)</option>
+                <option value="intl_4">International 4.0 Scale</option>
+              </select>
+            </div>
+            <div id="gradeErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Daraja na Pointi" : "Grade & Grade Points"}</div>
+              <div id="gradeOut" class="text-3xl font-extrabold brand-teal-text mt-1">A (5.0)</div>
+            </div>
+            <p id="gradeScaleNote" class="text-xs muted-text"></p>
+            <div id="gradeActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("gradeErr");
+        const mark = readStrictNumber(document.getElementById("gradeMarkInput"), { min: 0, max: 100 });
+        if (mark === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const scKey = document.getElementById("gradeScaleSel").value;
+        const sc = CONFIG.gpaScales[scKey];
+        let matched = sc.grades[sc.grades.length - 1];
+        for (const g of sc.grades) {
+          if (mark >= g.min) { matched = g; break; }
+        }
+        document.getElementById("gradeOut").textContent = `${matched.code} (${fmtNum(matched.pts, 1)} pts)`;
+        document.getElementById("gradeScaleNote").textContent = sc.notice[state.lang];
+      };
+
+      const summary = () => `Grade: ${document.getElementById("gradeOut").textContent}`;
+      document.getElementById("gradeActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("gradeMarkInput").addEventListener("input", calc);
+      document.getElementById("gradeScaleSel").addEventListener("change", calc);
+      calc();
+    }
+
+    // 4. Percentage Calculator
+    function renderPercentageCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Aina ya Hesabu" : "Calculation Type"}</label>
+              <select id="pctMode" class="input-field">
+                <option value="of_num">${state.lang === "sw" ? "X% ya Namba Y" : "X% of Number Y"}</option>
+                <option value="score_pct">${state.lang === "sw" ? "Alama X kati ya Jumla Y (%)" : "Score X out of Total Y (%)"}</option>
+                <option value="pct_change">${state.lang === "sw" ? "Mabadiliko ya Asilimia (Kutoka X kwenda Y)" : "Percentage Change (From X to Y)"}</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1" id="pctLblA">X</label>
+                <input type="number" id="pctValA" class="input-field" value="25" step="any">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1" id="pctLblB">Y</label>
+                <input type="number" id="pctValB" class="input-field" value="200" step="any">
+              </div>
+            </div>
+            <div id="pctErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Jibu" : "Result"}</div>
+              <div id="pctOut" class="text-3xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <div id="pctActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("pctErr");
+        const mode = document.getElementById("pctMode").value;
+        const a = readStrictNumber(document.getElementById("pctValA"));
+        const b = readStrictNumber(document.getElementById("pctValB"));
+
+        if (a === null || b === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+
+        let res = "";
+        if (mode === "of_num") {
+          res = fmtNum((a / 100) * b, 2);
+        } else if (mode === "score_pct") {
+          if (b === 0) { err.textContent = t("err_positive"); return; }
+          res = `${fmtNum((a / b) * 100, 2)}%`;
+        } else {
+          if (a === 0) { err.textContent = t("err_positive"); return; }
+          const diffPct = ((b - a) / Math.abs(a)) * 100;
+          res = `${diffPct >= 0 ? "+" : ""}${fmtNum(diffPct, 2)}%`;
+        }
+        document.getElementById("pctOut").textContent = res;
+      };
+
+      const summary = () => `Percentage Result: ${document.getElementById("pctOut").textContent}`;
+      document.getElementById("pctActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["pctMode", "pctValA", "pctValB"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 5. PAYE Tax Calculator (TRA Mainland)
+    function renderPayeCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1" for="payeGross">${state.lang === "sw" ? "Mshahara Ghafi wa Mwezi (TZS)" : "Monthly Gross Salary (TZS)"}</label>
+              <input type="number" id="payeGross" class="input-field" value="850000" min="0" step="1000">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1" for="payeNssfRate">${state.lang === "sw" ? "Mchango wa Mfanyakazi wa NSSF/PSSSF (%)" : "Employee NSSF/PSSSF Deduction (%)"}</label>
+              <input type="number" id="payeNssfRate" class="input-field" value="10" min="0" max="80" step="0.5">
+            </div>
+            <div id="payeError" class="text-xs text-red-600 font-semibold"></div>
+            <button type="button" id="payeResetBtn" class="subtle-box font-semibold px-4 py-2 rounded-lg text-sm">${t("btn_reset")}</button>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Kodi ya PAYE ya Mwezi" : "Monthly PAYE Tax"}</div>
+              <div id="payeMonthlyOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="payeBreakdownBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <p class="text-xs muted-text mt-3">${CONFIG.paye.source}. ${CONFIG.paye.effectiveNote}</p>
+            <div id="payeActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("payeError");
+        const gross = readStrictNumber(document.getElementById("payeGross"), { nonNegative: true });
+        const nssfPct = readStrictNumber(document.getElementById("payeNssfRate"), { min: 0, max: 80 });
+        if (gross === null || nssfPct === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+
+        const nssfEmp = gross * (nssfPct / 100);
+        const taxable = Math.max(0, gross - nssfEmp);
+        let bracket = CONFIG.paye.brackets[0];
+        for (const b of CONFIG.paye.brackets) {
+          if (taxable > b.min) bracket = b;
+        }
+        const monthlyTax = bracket.baseTax + Math.max(0, taxable - bracket.min) * bracket.rate;
+
+        document.getElementById("payeMonthlyOut").textContent = fmtMoney(monthlyTax);
+        document.getElementById("payeBreakdownBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "NSSF ya Mfanyakazi" : "Employee NSSF"}</td><td class="py-2 text-right font-semibold">${fmtMoney(nssfEmp)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Kipato Kinachotozwa Kodi" : "Taxable Income"}</td><td class="py-2 text-right font-semibold">${fmtMoney(taxable)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Kundi la Kodi" : "Tax Bracket"}</td><td class="py-2 text-right font-semibold">${bracket.label}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Kodi ya PAYE ya Mwaka" : "Annual PAYE"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtMoney(monthlyTax * 12)}</td></tr>
+        `;
+      };
+
+      const summary = () => `Monthly PAYE: ${document.getElementById("payeMonthlyOut").textContent}`;
+      document.getElementById("payeActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("payeGross").addEventListener("input", calc);
+      document.getElementById("payeNssfRate").addEventListener("input", calc);
+      document.getElementById("payeResetBtn").addEventListener("click", () => {
+        document.getElementById("payeGross").value = "850000";
+        document.getElementById("payeNssfRate").value = "10";
+        calc();
+      });
+      calc();
+    }
+
+    // 6. NSSF / PSSSF Calculator
+    function renderNssfCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Mshahara Ghafi wa Mwezi (TZS)" : "Monthly Gross Salary (TZS)"}</label>
+              <input type="number" id="nssfGross" class="input-field" value="1000000" min="0" step="5000">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Mpangilio wa Mchango" : "Contribution Arrangement"}</label>
+              <select id="nssfArrSelect" class="input-field">
+                <option value="standard_10_10">${state.lang === "sw" ? "10% Mfanyakazi / 10% Mwajiri (Kawaida)" : "10% Employee / 10% Employer (Standard)"}</option>
+                <option value="psssf_5_15">${state.lang === "sw" ? "5% Mfanyakazi / 15% Mwajiri" : "5% Employee / 15% Employer"}</option>
+                <option value="custom">${state.lang === "sw" ? "Kiwango Maalum (%)" : "Custom (%)"}</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Mfanyakazi (%)" : "Employee (%)"}</label>
+                <input type="number" id="nssfEmpPct" class="input-field" value="10" min="0" max="80" step="0.5">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Mwajiri (%)" : "Employer (%)"}</label>
+                <input type="number" id="nssfEmprPct" class="input-field" value="10" min="0" max="80" step="0.5">
+              </div>
+            </div>
+            <p id="nssfArrDesc" class="text-xs muted-text"></p>
+            <div id="nssfErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Jumla ya Mchango wa Mwezi" : "Total Monthly Contribution"}</div>
+              <div id="nssfTotalOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="nssfBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="nssfActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const applyPreset = () => {
+        const key = document.getElementById("nssfArrSelect").value;
+        const arr = CONFIG.nssfArrangements[key] || CONFIG.nssfArrangements.standard_10_10;
+        if (key !== "custom") {
+          document.getElementById("nssfEmpPct").value = String(arr.emp);
+          document.getElementById("nssfEmprPct").value = String(arr.empr);
+        }
+        document.getElementById("nssfArrDesc").textContent = arr[state.lang];
+        calc();
+      };
+
+      const calc = () => {
+        const err = document.getElementById("nssfErr");
+        const g = readStrictNumber(document.getElementById("nssfGross"), { nonNegative: true });
+        const ePct = readStrictNumber(document.getElementById("nssfEmpPct"), { min: 0, max: 80 });
+        const rPct = readStrictNumber(document.getElementById("nssfEmprPct"), { min: 0, max: 80 });
+        if (g === null || ePct === null || rPct === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const empAmt = g * (ePct / 100);
+        const emprAmt = g * (rPct / 100);
+        document.getElementById("nssfTotalOut").textContent = fmtMoney(empAmt + emprAmt);
+        document.getElementById("nssfBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Mchango wa Mfanyakazi" : "Employee Contribution"}</td><td class="py-2 text-right font-semibold">${fmtMoney(empAmt)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Mchango wa Mwajiri" : "Employer Contribution"}</td><td class="py-2 text-right font-semibold">${fmtMoney(emprAmt)}</td></tr>
+        `;
+      };
+
+      const summary = () => `NSSF Total: ${document.getElementById("nssfTotalOut").textContent}`;
+      document.getElementById("nssfActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("nssfArrSelect").addEventListener("change", applyPreset);
+      ["nssfGross", "nssfEmpPct", "nssfEmprPct"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      applyPreset();
+    }
+
+    // 7. Net Salary Calculator
+    function renderNetSalaryCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Mshahara Ghafi wa Mwezi (TZS)" : "Monthly Gross Salary (TZS)"}</label>
+              <input type="number" id="netGross" class="input-field" value="1200000" min="0" step="5000">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "NSSF Mfanyakazi (%)" : "Employee NSSF (%)"}</label>
+                <input type="number" id="netEmpNssf" class="input-field" value="10" min="0" max="80" step="0.5">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "NSSF Mwajiri (%)" : "Employer NSSF (%)"}</label>
+                <input type="number" id="netEmprNssf" class="input-field" value="10" min="0" max="80" step="0.5">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Makato Mengine ya Mfanyakazi (TZS)" : "Other Monthly Employee Deductions (TZS)"}</label>
+              <input type="number" id="netOther" class="input-field" value="0" min="0" step="1000">
+            </div>
+            <div id="netError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Mshahara Halisi wa Mwezi" : "Monthly Net Salary"}</div>
+              <div id="netTakeHomeOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="netTableBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="netActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("netError");
+        const gross = readStrictNumber(document.getElementById("netGross"), { nonNegative: true });
+        const empPct = readStrictNumber(document.getElementById("netEmpNssf"), { min: 0, max: 80 });
+        const emprPct = readStrictNumber(document.getElementById("netEmprNssf"), { min: 0, max: 80 });
+        const other = readStrictNumber(document.getElementById("netOther"), { nonNegative: true });
+        if ([gross, empPct, emprPct, other].some(v => v === null)) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const empNssf = gross * (empPct / 100);
+        const emprNssf = gross * (emprPct / 100);
+        const taxable = Math.max(0, gross - empNssf);
+        let bracket = CONFIG.paye.brackets[0];
+        for (const b of CONFIG.paye.brackets) {
+          if (taxable > b.min) bracket = b;
+        }
+        const paye = bracket.baseTax + Math.max(0, taxable - bracket.min) * bracket.rate;
+        const netMonthly = Math.max(0, gross - empNssf - paye - other);
+
+        document.getElementById("netTakeHomeOut").textContent = fmtMoney(netMonthly);
+        document.getElementById("netTableBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "NSSF ya Mfanyakazi" : "Employee NSSF"}</td><td class="py-2 text-right">-${fmtMoney(empNssf)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Kodi ya PAYE" : "PAYE Tax"}</td><td class="py-2 text-right">-${fmtMoney(paye)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Makato Mengine" : "Other Deductions"}</td><td class="py-2 text-right">-${fmtMoney(other)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Mshahara Halisi wa Mwaka" : "Annual Net Salary"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtMoney(netMonthly * 12)}</td></tr>
+          <tr><td class="py-2 muted-text">${state.lang === "sw" ? "Mchango wa Mwajiri (Tofauti)" : "Employer Contribution (Separate)"}</td><td class="py-2 text-right muted-text">${fmtMoney(emprNssf)}</td></tr>
+        `;
+      };
+
+      const summary = () => `Net Salary: ${document.getElementById("netTakeHomeOut").textContent} / month`;
+      document.getElementById("netActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["netGross", "netEmpNssf", "netEmprNssf", "netOther"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 8. Loan Calculator (Flat vs Reducing Balance + Schedule)
+    function renderLoanCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Kiasi cha Mkopo (TZS)" : "Loan Principal (TZS)"}</label>
+              <input type="number" id="loanPrincipal" class="input-field" value="2000000" min="1" step="10000">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Riba kwa Mwaka (%)" : "Annual Interest (%)"}</label>
+                <input type="number" id="loanRate" class="input-field" value="18" min="0" max="100" step="0.5">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Muda (Miezi)" : "Months"}</label>
+                <input type="number" id="loanMonths" class="input-field" value="12" min="1" max="240" step="1">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Mfumo wa Riba" : "Interest Method"}</label>
+              <select id="loanMethod" class="input-field">
+                <option value="reducing">${state.lang === "sw" ? "Reducing Balance (Riba Inapungua)" : "Reducing Balance"}</option>
+                <option value="flat">${state.lang === "sw" ? "Flat Interest (Riba ya Moja kwa Moja)" : "Flat Interest"}</option>
+              </select>
+            </div>
+            <div id="loanError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Marejesho ya Kila Mwezi" : "Monthly Repayment"}</div>
+              <div id="loanMonthlyOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm mb-3"><tbody id="loanBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="loanCompareNote" class="text-xs muted-text mb-3"></div>
+            <div class="max-h-40 overflow-y-auto subtle-box p-2 text-xs">
+              <table class="w-full"><tbody id="loanScheduleBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            </div>
+            <div id="loanActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("loanError");
+        const p = readStrictNumber(document.getElementById("loanPrincipal"), { gtZero: true });
+        const rAnn = readStrictNumber(document.getElementById("loanRate"), { min: 0, max: 100 });
+        const n = readStrictNumber(document.getElementById("loanMonths"), { gtZero: true });
+        const method = document.getElementById("loanMethod").value;
+        if (p === null || rAnn === null || n === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+
+        const months = Math.floor(n);
+        const flatInterest = p * (rAnn / 100) * (months / 12);
+        const rMon = (rAnn / 100) / 12;
+
+        let monthly = 0;
+        let totalRepayment = 0;
+        let totalInterest = 0;
+        let bal = p;
+        const rows = [];
+
+        if (method === "flat") {
+          totalInterest = flatInterest;
+          totalRepayment = p + totalInterest;
+          monthly = totalRepayment / months;
+          const prinPart = p / months;
+          const intPart = totalInterest / months;
+          for (let m = 1; m <= months; m++) {
+            bal = Math.max(0, bal - prinPart);
+            rows.push(`<tr><td class="py-1">M${m}</td><td class="py-1 text-right">${fmtMoney(monthly)}</td><td class="py-1 text-right muted-text">${fmtMoney(bal)}</td></tr>`);
+          }
+        } else {
+          monthly = rMon === 0 ? p / months : (p * rMon * Math.pow(1 + rMon, months)) / (Math.pow(1 + rMon, months) - 1);
+          totalRepayment = monthly * months;
+          totalInterest = Math.max(0, totalRepayment - p);
+          for (let m = 1; m <= months; m++) {
+            const intPart = bal * rMon;
+            const prinPart = Math.min(bal, monthly - intPart);
+            bal = Math.max(0, bal - prinPart);
+            rows.push(`<tr><td class="py-1">M${m}</td><td class="py-1 text-right">${fmtMoney(monthly)}</td><td class="py-1 text-right muted-text">${fmtMoney(bal)}</td></tr>`);
+          }
+        }
+
+        const redTotalInt = rMon === 0 ? 0 : Math.max(0, ((p * rMon * Math.pow(1 + rMon, months)) / (Math.pow(1 + rMon, months) - 1)) * months - p);
+        document.getElementById("loanMonthlyOut").textContent = fmtMoney(monthly);
+        document.getElementById("loanBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Riba" : "Total Interest"}</td><td class="py-2 text-right font-semibold">${fmtMoney(totalInterest)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Marejesho" : "Total Repayment"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtMoney(totalRepayment)}</td></tr>
+        `;
+        document.getElementById("loanCompareNote").textContent = state.lang === "sw"
+          ? `Ulinganisho: Flat interest ≈ ${fmtMoney(flatInterest)} vs Reducing balance interest ≈ ${fmtMoney(redTotalInt)}.`
+          : `Comparison: Flat interest ≈ ${fmtMoney(flatInterest)} vs Reducing balance interest ≈ ${fmtMoney(redTotalInt)}.`;
+        document.getElementById("loanScheduleBody").innerHTML = rows.join("");
+      };
+
+      const summary = () => `Loan Monthly Payment: ${document.getElementById("loanMonthlyOut").textContent}`;
+      document.getElementById("loanActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["loanPrincipal", "loanRate", "loanMonths", "loanMethod"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 9. Vikoba Calculator
+    function renderVikobaCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Idadi ya Wanachama" : "Members"}</label>
+                <input type="number" id="vkMembers" class="input-field" value="20" min="1" step="1">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Mchango wa Mwezi (TZS)" : "Monthly Contribution (TZS)"}</label>
+                <input type="number" id="vkContrib" class="input-field" value="50000" min="0" step="5000">
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Mkopo (TZS)" : "Loan (TZS)"}</label>
+                <input type="number" id="vkLoan" class="input-field" value="500000" min="0" step="10000">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Riba / Mwezi (%)" : "Monthly Rate (%)"}</label>
+                <input type="number" id="vkRate" class="input-field" value="5" min="0" max="100" step="0.5">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Muda (Miezi)" : "Months"}</label>
+                <input type="number" id="vkMonths" class="input-field" value="6" min="1" max="120" step="1">
+              </div>
+            </div>
+            <div id="vkError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Mfuko wa Mwezi wa Kikundi" : "Monthly Group Pool"}</div>
+              <div id="vkPoolOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="vkBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="vkActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("vkError");
+        const m = readStrictNumber(document.getElementById("vkMembers"), { gtZero: true });
+        const c = readStrictNumber(document.getElementById("vkContrib"), { nonNegative: true });
+        const l = readStrictNumber(document.getElementById("vkLoan"), { nonNegative: true });
+        const r = readStrictNumber(document.getElementById("vkRate"), { min: 0, max: 100 });
+        const n = readStrictNumber(document.getElementById("vkMonths"), { gtZero: true });
+        if ([m, c, l, r, n].some(v => v === null)) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const monthlyPool = m * c;
+        const interest = l * (r / 100) * n;
+        const totalLoanPay = l + interest;
+        const monthlyLoanPay = totalLoanPay / n;
+
+        document.getElementById("vkPoolOut").textContent = fmtMoney(monthlyPool);
+        document.getElementById("vkBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Marejesho ya Mkopo / Mwezi" : "Monthly Loan Repayment"}</td><td class="py-2 text-right font-semibold">${fmtMoney(monthlyLoanPay)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Riba" : "Total Interest"}</td><td class="py-2 text-right font-semibold">${fmtMoney(interest)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Marejesho" : "Total Repayment"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtMoney(totalLoanPay)}</td></tr>
+        `;
+      };
+
+      const summary = () => `Vikoba Monthly Pool: ${document.getElementById("vkPoolOut").textContent}`;
+      document.getElementById("vkActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["vkMembers", "vkContrib", "vkLoan", "vkRate", "vkMonths"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 10. Savings Calculator
+    function renderSavingsCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Akiba ya Awali (TZS)" : "Initial Savings (TZS)"}</label>
+                <input type="number" id="savInit" class="input-field" value="100000" min="0" step="5000">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Akiba ya Kila Mwezi (TZS)" : "Monthly Savings (TZS)"}</label>
+                <input type="number" id="savMonthly" class="input-field" value="100000" min="0" step="5000">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Muda (Miezi)" : "Months"}</label>
+                <input type="number" id="savMonths" class="input-field" value="12" min="1" max="240" step="1">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Riba kwa Mwaka (% - Hiari)" : "Annual Rate (% - Optional)"}</label>
+                <input type="number" id="savRate" class="input-field" value="0" min="0" max="100" step="0.5">
+              </div>
+            </div>
+            <div id="savErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Akiba ya Mwisho" : "Estimated Final Savings"}</div>
+              <div id="savFinalOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <div id="savContribOut" class="text-sm font-semibold"></div>
+            <div id="savActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("savErr");
+        const init = readStrictNumber(document.getElementById("savInit"), { nonNegative: true });
+        const mon = readStrictNumber(document.getElementById("savMonthly"), { nonNegative: true });
+        const m = readStrictNumber(document.getElementById("savMonths"), { gtZero: true });
+        const rAnn = readStrictNumber(document.getElementById("savRate"), { min: 0, max: 100 });
+        if ([init, mon, m, rAnn].some(v => v === null)) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const months = Math.floor(m);
+        const rMon = (rAnn / 100) / 12;
+        let bal = init;
+        for (let i = 0; i < months; i++) {
+          bal = (bal + mon) * (1 + rMon);
+        }
+        const totalContributed = init + mon * months;
+        document.getElementById("savFinalOut").textContent = fmtMoney(bal);
+        document.getElementById("savContribOut").textContent = `${state.lang === "sw" ? "Jumla ya Michango:" : "Total Contributions:"} ${fmtMoney(totalContributed)}`;
+      };
+
+      const summary = () => `Final Savings: ${document.getElementById("savFinalOut").textContent}`;
+      document.getElementById("savActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["savInit", "savMonthly", "savMonths", "savRate"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 11. Budget Calculator
+    function renderBudgetCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Kipato cha Mwezi (TZS)" : "Monthly Income (TZS)"}</label>
+              <input type="number" id="budIncome" class="input-field" value="1000000" min="0" step="5000">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Chakula" : "Food"}</label><input type="number" id="budFood" class="input-field" value="250000" min="0"></div>
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Kodi" : "Rent"}</label><input type="number" id="budRent" class="input-field" value="200000" min="0"></div>
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Usafiri" : "Transport"}</label><input type="number" id="budTrans" class="input-field" value="120000" min="0"></div>
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Vocha / Data" : "Airtime / Data"}</label><input type="number" id="budAir" class="input-field" value="50000" min="0"></div>
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Elimu" : "Education"}</label><input type="number" id="budEdu" class="input-field" value="80000" min="0"></div>
+              <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Akiba" : "Savings"}</label><input type="number" id="budSav" class="input-field" value="150000" min="0"></div>
+            </div>
+            <div><label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Matumizi Mengine" : "Other Expenses"}</label><input type="number" id="budOther" class="input-field" value="50000" min="0"></div>
+            <div id="budErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Kiasi Kilichobaki" : "Remaining Money"}</div>
+              <div id="budRemOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="budBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="budActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("budErr");
+        const ids = ["budIncome", "budFood", "budRent", "budTrans", "budAir", "budEdu", "budSav", "budOther"];
+        const vals = ids.map(id => readStrictNumber(document.getElementById(id), { nonNegative: true }));
+        if (vals.some(v => v === null)) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const [inc, food, rent, trans, air, edu, sav, other] = vals;
+        const expenses = food + rent + trans + air + edu + sav + other;
+        const rem = inc - expenses;
+        const savPct = inc > 0 ? (sav / inc) * 100 : 0;
+
+        document.getElementById("budRemOut").textContent = fmtMoney(rem);
+        document.getElementById("budBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Matumizi / Mpango" : "Total Allocated"}</td><td class="py-2 text-right font-semibold">${fmtMoney(expenses)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Asilimia ya Akiba" : "Savings Rate"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtNum(savPct, 1)}%</td></tr>
+        `;
+      };
+
+      const summary = () => `Budget Remaining: ${document.getElementById("budRemOut").textContent}`;
+      document.getElementById("budActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["budIncome", "budFood", "budRent", "budTrans", "budAir", "budEdu", "budSav", "budOther"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 12. VAT Calculator
+    function renderVatCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Kiasi (TZS)" : "Amount (TZS)"}</label>
+              <input type="number" id="vatAmount" class="input-field" value="100000" min="0" step="1000">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Kiwango cha VAT (%)" : "VAT Rate (%)"}</label>
+                <input type="number" id="vatRate" class="input-field" value="18" min="0" max="100" step="0.5">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Chaguo" : "Mode"}</label>
+                <select id="vatMode" class="input-field">
+                  <option value="add">${state.lang === "sw" ? "Ongeza VAT" : "Add VAT"}</option>
+                  <option value="remove">${state.lang === "sw" ? "Toa VAT" : "Extract VAT"}</option>
+                </select>
+              </div>
+            </div>
+            <div id="vatError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Kiasi cha VAT" : "VAT Amount"}</div>
+              <div id="vatTaxOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <table class="w-full text-sm"><tbody id="vatBody" class="divide-y divide-[var(--border-soft)]"></tbody></table>
+            <div id="vatActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("vatError");
+        const amt = readStrictNumber(document.getElementById("vatAmount"), { nonNegative: true });
+        const rate = readStrictNumber(document.getElementById("vatRate"), { min: 0, max: 100 });
+        const mode = document.getElementById("vatMode").value;
+        if (amt === null || rate === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const r = rate / 100;
+        let net = amt;
+        let vat = 0;
+        let gross = amt;
+        if (mode === "add") {
+          vat = amt * r;
+          gross = amt + vat;
+        } else {
+          net = r === 0 ? amt : amt / (1 + r);
+          vat = gross - net;
+        }
+        document.getElementById("vatTaxOut").textContent = fmtMoney(vat);
+        document.getElementById("vatBody").innerHTML = `
+          <tr><td class="py-2">${state.lang === "sw" ? "Bei Kabla ya VAT" : "Net Amount"}</td><td class="py-2 text-right font-semibold">${fmtMoney(net)}</td></tr>
+          <tr><td class="py-2">${state.lang === "sw" ? "Jumla ya Malipo" : "Total Amount"}</td><td class="py-2 text-right font-bold brand-teal-text">${fmtMoney(gross)}</td></tr>
+        `;
+      };
+
+      const summary = () => `VAT: ${document.getElementById("vatTaxOut").textContent}`;
+      document.getElementById("vatActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["vatAmount", "vatRate", "vatMode"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 13. BMI Calculator
+    function renderBmiCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Uzito (kg)" : "Weight (kg)"}</label>
+              <input type="number" id="bmiWeight" class="input-field" value="70" min="1" step="0.5">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Urefu (cm)" : "Height (cm)"}</label>
+              <input type="number" id="bmiHeight" class="input-field" value="172" min="30" step="0.5">
+            </div>
+            <div id="bmiError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">BMI</div>
+              <div id="bmiValOut" class="text-3xl font-extrabold brand-teal-text mt-1">0.0</div>
+            </div>
+            <div id="bmiCatOut" class="text-sm font-bold"></div>
+            <div id="bmiActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("bmiError");
+        const w = readStrictNumber(document.getElementById("bmiWeight"), { gtZero: true });
+        const hCm = readStrictNumber(document.getElementById("bmiHeight"), { gtZero: true });
+        if (w === null || hCm === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const bmi = w / Math.pow(hCm / 100, 2);
+        let cat = state.lang === "sw" ? "Kawaida (Normal)" : "Normal Weight";
+        if (bmi < 18.5) cat = state.lang === "sw" ? "Uzito Mdogo (Underweight)" : "Underweight";
+        else if (bmi >= 25 && bmi < 30) cat = state.lang === "sw" ? "Uzito Mkubwa Kiasi (Overweight)" : "Overweight";
+        else if (bmi >= 30) cat = "Obesity";
+        document.getElementById("bmiValOut").textContent = fmtNum(bmi, 1);
+        document.getElementById("bmiCatOut").textContent = cat;
+      };
+
+      const summary = () => `BMI: ${document.getElementById("bmiValOut").textContent} (${document.getElementById("bmiCatOut").textContent})`;
+      document.getElementById("bmiActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("bmiWeight").addEventListener("input", calc);
+      document.getElementById("bmiHeight").addEventListener("input", calc);
+      calc();
+    }
+
+    // 14. Age Calculator
+    function renderAgeCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Tarehe ya Kuzaliwa" : "Date of Birth"}</label>
+              <input type="date" id="ageDob" class="input-field" value="1998-05-15">
+            </div>
+            <div id="ageError" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Umri Wako" : "Your Age"}</div>
+              <div id="ageOut" class="text-xl sm:text-2xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <div id="ageActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("ageError");
+        const val = document.getElementById("ageDob").value;
+        if (!val) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        const dob = new Date(val + "T00:00:00");
+        const now = new Date();
+        if (dob > now) {
+          err.textContent = state.lang === "sw" ? "Tarehe haiwezi kuwa ya baadaye." : "Birth date cannot be in the future.";
+          return;
+        }
+        err.textContent = "";
+        let years = now.getFullYear() - dob.getFullYear();
+        let months = now.getMonth() - dob.getMonth();
+        let days = now.getDate() - dob.getDate();
+        if (days < 0) {
+          months -= 1;
+          days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+        document.getElementById("ageOut").textContent = state.lang === "sw"
+          ? `Miaka ${years}, Miezi ${months}, Siku ${days}`
+          : `${years} Years, ${months} Months, ${days} Days`;
+      };
+
+      const summary = () => `Age: ${document.getElementById("ageOut").textContent}`;
+      document.getElementById("ageActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("ageDob").addEventListener("change", calc);
+      calc();
+    }
+
+    // 15. Date Calculator
+    function renderDateCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Tarehe ya Kuanza" : "Start Date"}</label>
+                <input type="date" id="dateStart" class="input-field" value="2026-01-01">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Tarehe ya Mwisho" : "End Date"}</label>
+                <input type="date" id="dateEnd" class="input-field" value="2026-12-31">
+              </div>
+            </div>
+            <div id="dateErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Tofauti ya Siku" : "Difference in Days"}</div>
+              <div id="dateOut" class="text-3xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <div id="dateActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("dateErr");
+        const s = document.getElementById("dateStart").value;
+        const e = document.getElementById("dateEnd").value;
+        if (!s || !e) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const d1 = new Date(s + "T00:00:00");
+        const d2 = new Date(e + "T00:00:00");
+        const days = Math.round((d2 - d1) / msPerDay);
+        document.getElementById("dateOut").textContent = state.lang === "sw" ? `Siku ${days}` : `${days} Days`;
+      };
+
+      const summary = () => `Date Difference: ${document.getElementById("dateOut").textContent}`;
+      document.getElementById("dateActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("dateStart").addEventListener("change", calc);
+      document.getElementById("dateEnd").addEventListener("change", calc);
+      calc();
+    }
+
+    // 16. Unit Converter (Length & Weight)
+    function renderUnitCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Thamani" : "Value"}</label>
+              <input type="number" id="unitVal" class="input-field" value="5" step="any">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Kutoka" : "From"}</label>
+                <select id="unitFrom" class="input-field">
+                  <option value="km">Kilometers (km)</option>
+                  <option value="m">Meters (m)</option>
+                  <option value="mi">Miles (mi)</option>
+                  <option value="kg">Kilograms (kg)</option>
+                  <option value="lb">Pounds (lb)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Kwenda" : "To"}</label>
+                <select id="unitTo" class="input-field">
+                  <option value="m">Meters (m)</option>
+                  <option value="km">Kilometers (km)</option>
+                  <option value="mi">Miles (mi)</option>
+                  <option value="kg">Kilograms (kg)</option>
+                  <option value="lb">Pounds (lb)</option>
+                </select>
+              </div>
+            </div>
+            <div id="unitErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Matokeo" : "Converted Value"}</div>
+              <div id="unitOut" class="text-3xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <div id="unitActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const lengthFactors = { km: 1000, m: 1, mi: 1609.344 };
+      const massFactors = { kg: 1, lb: 0.45359237 };
+
+      const calc = () => {
+        const err = document.getElementById("unitErr");
+        const val = readStrictNumber(document.getElementById("unitVal"));
+        const from = document.getElementById("unitFrom").value;
+        const to = document.getElementById("unitTo").value;
+        if (val === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        const fromLen = Object.prototype.hasOwnProperty.call(lengthFactors, from);
+        const toLen = Object.prototype.hasOwnProperty.call(lengthFactors, to);
+        if (fromLen !== toLen) {
+          err.textContent = state.lang === "sw" ? "Chagua vipimo vya kundi moja (urefu au uzito)." : "Select compatible units (length or weight).";
+          return;
+        }
+        err.textContent = "";
+        const converted = fromLen
+          ? (val * lengthFactors[from]) / lengthFactors[to]
+          : (val * massFactors[from]) / massFactors[to];
+        document.getElementById("unitOut").textContent = `${fmtNum(converted, 4)} ${to}`;
+      };
+
+      const summary = () => `Converted: ${document.getElementById("unitOut").textContent}`;
+      document.getElementById("unitActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["unitVal", "unitFrom", "unitTo"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 17. Discount Calculator
+    function renderDiscountCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Bei ya Awali (TZS)" : "Original Price (TZS)"}</label>
+              <input type="number" id="discPrice" class="input-field" value="80000" min="0" step="1000">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Punguzo (%)" : "Discount (%)"}</label>
+              <input type="number" id="discPct" class="input-field" value="15" min="0" max="100" step="1">
+            </div>
+            <div id="discErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Bei ya Mwisho" : "Final Price"}</div>
+              <div id="discFinalOut" class="text-3xl font-extrabold brand-teal-text mt-1">TZS 0</div>
+            </div>
+            <div id="discSavedOut" class="text-sm font-semibold"></div>
+            <div id="discActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("discErr");
+        const p = readStrictNumber(document.getElementById("discPrice"), { nonNegative: true });
+        const pct = readStrictNumber(document.getElementById("discPct"), { min: 0, max: 100 });
+        if (p === null || pct === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const saved = p * (pct / 100);
+        const finalPrice = p - saved;
+        document.getElementById("discFinalOut").textContent = fmtMoney(finalPrice);
+        document.getElementById("discSavedOut").textContent = `${state.lang === "sw" ? "Umeokoa:" : "You Save:"} ${fmtMoney(saved)}`;
+      };
+
+      const summary = () => `Discount Final Price: ${document.getElementById("discFinalOut").textContent}`;
+      document.getElementById("discActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("discPrice").addEventListener("input", calc);
+      document.getElementById("discPct").addEventListener("input", calc);
+      calc();
+    }
+
+    // 18. Simple Calculator
+    function renderSimpleCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Namba ya Kwanza" : "First Number"}</label>
+                <input type="number" id="simpA" class="input-field" value="24" step="any">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Namba ya Pili" : "Second Number"}</label>
+                <input type="number" id="simpB" class="input-field" value="6" step="any">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Ishara" : "Operator"}</label>
+              <select id="simpOp" class="input-field">
+                <option value="+">+ (${state.lang === "sw" ? "Jumlisha" : "Add"})</option>
+                <option value="-">− (${state.lang === "sw" ? "Toa" : "Subtract"})</option>
+                <option value="*">× (${state.lang === "sw" ? "Zidisha" : "Multiply"})</option>
+                <option value="/">÷ (${state.lang === "sw" ? "Gawanya" : "Divide"})</option>
+              </select>
+            </div>
+            <div id="simpErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Jibu" : "Answer"}</div>
+              <div id="simpOut" class="text-3xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <div id="simpActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("simpErr");
+        const a = readStrictNumber(document.getElementById("simpA"));
+        const b = readStrictNumber(document.getElementById("simpB"));
+        const op = document.getElementById("simpOp").value;
+        if (a === null || b === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        if (op === "/" && b === 0) {
+          err.textContent = t("err_positive");
+          return;
+        }
+        err.textContent = "";
+        let ans = 0;
+        if (op === "+") ans = a + b;
+        else if (op === "-") ans = a - b;
+        else if (op === "*") ans = a * b;
+        else ans = a / b;
+        document.getElementById("simpOut").textContent = fmtNum(ans, 4);
+      };
+
+      const summary = () => `Calculation Result: ${document.getElementById("simpOut").textContent}`;
+      document.getElementById("simpActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["simpA", "simpB", "simpOp"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 19. Currency Converter (Explicit Source & Last-Updated Notice; No Fake Live Claims)
+    function renderCurrencyCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Kiasi" : "Amount"}</label>
+              <input type="number" id="currAmt" class="input-field" value="100000" min="0" step="100">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">${state.lang === "sw" ? "Kiwango cha Ubadilishaji (1 Kitengo = Kiasi Gani)" : "Exchange Rate (1 Source Unit = Target Units)"}</label>
+              <input type="number" id="currRate" class="input-field" value="0.00039" min="0.0000001" step="any">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Sarafu ya Chanzo" : "Source Code"}</label>
+                <input type="text" id="currFrom" class="input-field" value="TZS">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Sarafu ya Lengo" : "Target Code"}</label>
+                <input type="text" id="currTo" class="input-field" value="USD">
+              </div>
+            </div>
+            <div id="currErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Kiasi Kilichobadilishwa" : "Converted Amount"}</div>
+              <div id="currOut" class="text-3xl font-extrabold brand-teal-text mt-1">0</div>
+            </div>
+            <p class="text-xs muted-text">
+              ${state.lang === "sw"
+                ? "Chanzo: Kiwango cha rejea / ulichoweka mwenyewe (hakijaunganishwa na soko la moja kwa moja). Tarehe ya rejea: 2026-01-15. Hakiki kiwango cha sasa kabla ya muamala."
+                : "Source: Manual / reference rate entry (no live market feed connected). Reference date: 2026-01-15. Confirm current market/bank rate before transacting."}
+            </p>
+            <div id="currActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("currErr");
+        const amt = readStrictNumber(document.getElementById("currAmt"), { nonNegative: true });
+        const rate = readStrictNumber(document.getElementById("currRate"), { gtZero: true });
+        const toCode = (document.getElementById("currTo").value || "TARGET").trim().toUpperCase();
+        if (amt === null || rate === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        document.getElementById("currOut").textContent = `${fmtNum(amt * rate, 2)} ${toCode}`;
+      };
+
+      const summary = () => `Converted Currency: ${document.getElementById("currOut").textContent}`;
+      document.getElementById("currActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      ["currAmt", "currRate", "currFrom", "currTo"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+      calc();
+    }
+
+    // 20. Time Calculator
+    function renderTimeCalc(stage) {
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 surface-card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Saa" : "Hours"}</label>
+                <input type="number" id="timeHrs" class="input-field" value="2" min="0" step="1">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">${state.lang === "sw" ? "Dakika" : "Minutes"}</label>
+                <input type="number" id="timeMins" class="input-field" value="45" min="0" step="1">
+              </div>
+            </div>
+            <div id="timeErr" class="text-xs text-red-600 font-semibold"></div>
+          </div>
+          <div class="lg:col-span-6 surface-card p-6 border-2 border-[#0D9488]">
+            <div class="subtle-box p-4 mb-4">
+              <div class="text-xs font-bold uppercase muted-text">${state.lang === "sw" ? "Jumla ya Muda" : "Total Duration"}</div>
+              <div id="timeOut" class="text-2xl sm:text-3xl font-extrabold brand-teal-text mt-1">0h 0m</div>
+            </div>
+            <div id="timeActionMount"></div>
+          </div>
+        </div>
+      `;
+
+      const calc = () => {
+        const err = document.getElementById("timeErr");
+        const h = readStrictNumber(document.getElementById("timeHrs"), { nonNegative: true });
+        const m = readStrictNumber(document.getElementById("timeMins"), { nonNegative: true });
+        if (h === null || m === null) {
+          err.textContent = t("err_required_num");
+          return;
+        }
+        err.textContent = "";
+        const totalMins = Math.round(h * 60 + m);
+        const outH = Math.floor(totalMins / 60);
+        const outM = totalMins % 60;
+        document.getElementById("timeOut").textContent = `${outH}h ${outM}m (${totalMins} min)`;
+      };
+
+      const summary = () => `Total Time: ${document.getElementById("timeOut").textContent}`;
+      document.getElementById("timeActionMount").innerHTML = buildActionBar(summary);
+      bindActionBar(summary);
+      document.getElementById("timeHrs").addEventListener("input", calc);
+      document.getElementById("timeMins").addEventListener("input", calc);
+      calc();
+    }
+
+    // Standalone Info & Legal Pages Renderer
+    function renderInfoPage(pageKey) {
+      state.activeInfoPage = pageKey;
+      document.querySelectorAll(".info-tab").forEach(btn => {
+        const active = btn.getAttribute("data-info-page") === pageKey;
+        btn.className = active
+          ? "info-tab px-3 py-1.5 rounded-lg text-xs font-semibold brand-teal-bg text-white"
+          : "info-tab px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box";
+      });
+
+      const body = document.getElementById("infoPageBody");
+      const sw = state.lang === "sw";
+
+      const pages = {
+        about: sw
+          ? `<h3 class="font-bold text-base">Kuhusu DARNIX Tools</h3><p class="muted-text">DARNIX Tools ni jukwaa la vikokotoo vya haraka na vya bure kwa wanafunzi, wafanyakazi, vikundi vya Vikoba, na wafanyabiashara Tanzania na kwingineko. Hesabu hufanyika ndani ya kivinjari bila ulazima wa kujisajili.</p>`
+          : `<h3 class="font-bold text-base">About DARNIX Tools</h3><p class="muted-text">DARNIX Tools provides fast, free online utility calculators for students, employees, Vikoba savings groups, and small businesses in Tanzania and internationally. Calculations run locally in your browser without requiring an account.</p>`,
+        contact: sw
+          ? `<h3 class="font-bold text-base">Wasiliana Nasi</h3><p class="muted-text">Huduma ya kutuma ujumbe wa moja kwa moja itaunganishwa rasmi pindi sehemu ya kupokea ujumbe ya tovuti itakapokamilika. Usiweke taarifa nyeti za kifedha au nenosiri.</p>`
+          : `<h3 class="font-bold text-base">Contact Us</h3><p class="muted-text">Direct message submission will be activated once a secure contact form destination is configured. Please do not submit sensitive financial credentials or passwords.</p>`,
+        privacy: sw
+          ? `<h3 class="font-bold text-base">Sera ya Faragha</h3><p class="muted-text">Hesabu zako za mshahara, alama za GPA, na bajeti hazihifadhiwi kwenye seva zetu. Kivinjari chako hutumia localStorage kuhifadhi lugha, mandhari (Light/Dark), na zana ulizotumia hivi karibuni.</p>`
+          : `<h3 class="font-bold text-base">Privacy Policy</h3><p class="muted-text">Your salary, GPA, and budget inputs are processed locally in your browser and are not stored on a backend server. localStorage is used only for UI preferences (language, theme, and recently used tools).</p>`,
+        terms: sw
+          ? `<h3 class="font-bold text-base">Vigezo na Masharti</h3><p class="muted-text">Kwa kutumia DARNIX Tools, unakubali kutumia zana hizi kwa madhumuni halali ya kujifunza na kupanga hesabu za awali. DARNIX Tools haiwajibiki kwa maamuzi ya kibiashara au kisheria yanayotokana na makadirio ya awali.</p>`
+          : `<h3 class="font-bold text-base">Terms & Conditions</h3><p class="muted-text">By using DARNIX Tools, you agree to use the calculators for informational, educational, and planning purposes. DARNIX Tools is not liable for financial, tax, or academic decisions made from estimated outputs.</p>`,
+        disclaimer: sw
+          ? `<h3 class="font-bold text-base">Kanusho (Disclaimer)</h3><p class="muted-text">Viwango vya kodi (TRA), michango ya NSSF/PSSSF, na mizani ya vyuo (TCU/NACTVET) vinaweza kubadilika au kutofautiana kulingana na chuo au mkataba. Hakiki daima na mamlaka au chuo husika.</p>`
+          : `<h3 class="font-bold text-base">Disclaimer</h3><p class="muted-text">Tax rules (TRA), social security splits (NSSF/PSSSF), and institutional grading scales (TCU/NACTVET) can change or vary by institution and contract. Always verify with the relevant authority or institution.</p>`,
+        advertising: sw
+          ? `<h3 class="font-bold text-base">Taarifa za Matangazo</h3><p class="muted-text">Hakuna matangazo ya moja kwa moja au Google AdSense yaliyowashwa kwa sasa. Matangazo au ufadhili wowote utakapowekwa baadaye utatenganishwa wazi na vitufe vya kukokotoa na utawekwa lebo sahihi.</p>`
+          : `<h3 class="font-bold text-base">Advertising Information</h3><p class="muted-text">No live advertisements or ad networks are active yet. When monetization is enabled in a later phase, sponsored or ad placements will be clearly labeled and separated from calculator controls.</p>`
+      };
+
+      body.innerHTML = pages[pageKey] || pages.about;
+    }
+
+    // Search Dropdown
+    function initSearch() {
+      const input = document.getElementById("toolSearchInput");
+      const dropdown = document.getElementById("searchDropdown");
+
+      const update = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          dropdown.classList.add("hidden");
+          dropdown.innerHTML = "";
+          return;
+        }
+        const matches = CONFIG.tools.filter(tool =>
+          tool.en.toLowerCase().includes(q) ||
+          tool.sw.toLowerCase().includes(q) ||
+          tool.descEn.toLowerCase().includes(q) ||
+          tool.descSw.toLowerCase().includes(q) ||
+          tool.cat.toLowerCase().includes(q)
+        );
+        if (!matches.length) {
+          dropdown.innerHTML = `<div class="p-3 text-xs muted-text">${state.lang === "sw" ? "Hakuna matokeo." : "No matching tool found."}</div>`;
+        } else {
+          dropdown.innerHTML = matches.slice(0, 8).map(m => `
+            <button type="button" data-open-calc="${m.id}" class="w-full p-3 text-left hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold">${state.lang === "sw" ? m.sw : m.en}</div>
+                <div class="text-xs muted-text">${state.lang === "sw" ? m.descSw : m.descEn}</div>
+              </div>
+              <span class="text-[11px] font-semibold uppercase brand-teal-text">${m.cat}</span>
+            </button>
+          `).join("");
+        }
+        dropdown.classList.remove("hidden");
+      };
+
+      input.addEventListener("input", update);
+      input.addEventListener("focus", update);
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#toolSearchInput") && !e.target.closest("#searchDropdown")) {
+          dropdown.classList.add("hidden");
+        }
+      });
+    }
+
+    // Smooth Navy (#14243A) & Teal (#0D9488) Wave Canvas Loop
+    function initHeroBackdrop() {
+      const canvas = document.getElementById("heroAmbientCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let w = 0;
+      let h = 0;
+      let phase = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        w = Math.max(320, Math.floor(rect.width));
+        h = Math.max(260, Math.floor(rect.height));
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      function draw(t) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#14243A");
+        grad.addColorStop(0.55, "#14243A");
+        grad.addColorStop(1, "#112E3C");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const layers = [
+          { amp: 24, freq: 0.0042, speed: 1.0, yRatio: 0.62, color: "rgba(13, 148, 136, 0.22)" },
+          { amp: 32, freq: 0.0031, speed: -0.75, yRatio: 0.74, color: "rgba(45, 212, 191, 0.14)" }
+        ];
+
+        layers.forEach((layer, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 14) {
+            const y = h * layer.yRatio + Math.sin(x * layer.freq + t * layer.speed + idx * 1.3) * layer.amp;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = layer.color;
+          ctx.fill();
+        });
+      }
+
+      resize();
+      draw(0);
+      if (!prefersReduced) {
+        (function loop() {
+          phase += 0.016;
+          draw(phase);
+          requestAnimationFrame(loop);
+        })();
+      }
+      window.addEventListener("resize", () => { resize(); draw(phase); });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+      initHeroBackdrop();
+      initPersistence();
+      initSearch();
+
+      document.getElementById("langSwitchBtn").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "sw" : "en";
+        localStorage.setItem(CONFIG.langKey, state.lang);
+        applyTranslations();
+      });
+
+      document.getElementById("themeSwitchBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        localStorage.setItem(CONFIG.themeKey, state.theme);
+        applyTheme();
+      });
+
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileNavDrawer").classList.toggle("hidden");
+      });
+
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nav = btn.getAttribute("data-nav");
+          document.getElementById("mobileNavDrawer").classList.add("hidden");
+          if (nav === "home") {
+            state.categoryFilter = "all";
+            renderDirectory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (nav === "education" || nav === "finance" || nav === "daily") {
+            state.categoryFilter = nav;
+            renderDirectory();
+            document.getElementById("toolsDirectorySection").scrollIntoView({ behavior: "smooth" });
+          } else if (nav === "about") {
+            renderInfoPage("about");
+            document.getElementById("infoPagesSection").scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("ctaPopularBtn").addEventListener("click", () => {
+        document.getElementById("toolsDirectorySection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("ctaOpenCalcBtn").addEventListener("click", () => {
+        renderCalculator("paye");
+        document.getElementById("calculatorStage").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("backToDashboardBtn").addEventListener("click", () => {
+        document.getElementById("toolsDirectorySection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("calcTabBar").addEventListener("click", e => {
+        const tab = e.target.closest("[data-calc-tab]");
+        if (tab) renderCalculator(tab.getAttribute("data-calc-tab"));
+      });
+
+      document.getElementById("categoryFilterBar").addEventListener("click", e => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        state.categoryFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".cat-filter-btn").forEach(b => {
+          const active = b.getAttribute("data-filter") === state.categoryFilter;
+          b.className = active
+            ? "cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold brand-teal-bg text-white"
+            : "cat-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold subtle-box";
+        });
+        renderDirectory();
+      });
+
+      document.getElementById("infoPageTabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-info-page]");
+        if (btn) renderInfoPage(btn.getAttribute("data-info-page"));
+      });
+
+      document.addEventListener("click", e => {
+        const openCalc = e.target.closest("[data-open-calc]");
+        if (openCalc) {
+          renderCalculator(openCalc.getAttribute("data-open-calc"));
+          document.getElementById("searchDropdown").classList.add("hidden");
+          document.getElementById("calculatorStage").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        const openInfo = e.target.closest("[data-open-info]");
+        if (openInfo) {
+          renderInfoPage(openInfo.getAttribute("data-open-info"));
+          document.getElementById("infoPagesSection").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  </script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then((registration) => {
+        console.log("DARNIX Tools PWA is ready!", registration);
+      })
+      .catch((error) => {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
